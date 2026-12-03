@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: carecloud-health-monitor
+    runtime: docker
+    plan: free
+    healthCheckPath: /health

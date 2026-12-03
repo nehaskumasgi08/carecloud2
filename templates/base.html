@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}CareCloud{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}"><script src="https://cdn.jsdelivr.net/npm/chart.js"></script></head>
+<body><aside class="sidebar"><a class="brand" href="{{url_for('dashboard')}}"><span class="brandmark">✚</span><span>care<span class="brand-light">cloud</span><small>HEALTH INTELLIGENCE</small></span></a>
+<div class="workspace"><div class="workspace-avatar">MC</div><div><b>Medical Center</b><small>Care team workspace</small></div><span class="chevron">⌄</span></div>
+<div class="nav-caption">WORKSPACE</div><a class="nav {% if request.endpoint=='dashboard' %}active{% endif %}" href="{{url_for('dashboard')}}"><span>▦</span> Overview <i></i></a>
+<a class="nav {% if request.endpoint in ['patients','patient_detail'] %}active{% endif %}" href="{{url_for('patients')}}"><span>♙</span> Patients</a>
+<a class="nav" href="{{url_for('dashboard')}}#alerts"><span>♧</span> Health alerts {% if request.endpoint=='dashboard' %}<em class="nav-count">{{alerts|length}}</em>{% endif %}</a>
+<div class="nav-caption spaced">INSIGHTS</div><a class="nav" href="{{url_for('dashboard')}}#analytics"><span>▥</span> Analytics</a><a class="nav" href="{{url_for('export_csv')}}"><span>⇩</span> Export reports</a>
+<div class="sidebar-bottom"><div class="cloud-status"><div class="cloud-symbol">☁</div><b>Cloud services</b><small><i></i> Demo environment active</small><div class="progress"><span></span></div><small class="storage">Local database · Demo mode</small></div><a class="user-mini" href="{{url_for('login')}}"><div class="user-avatar">DR</div><div><b>{{session.get('demo_user','Care coordinator')}}</b><small>Demo workspace</small></div><span>•••</span></a></div></aside>
+<main class="main"><header class="topbar"><div class="mobile-brand">✚ carecloud</div><div class="crumb">Workspace <span>/</span> {% block crumb %}Overview{% endblock %}</div><div class="top-actions"><div class="system-pill"><i></i> All systems operational</div><button class="icon-btn" title="Notifications" onclick="document.getElementById('alerts')?.scrollIntoView({behavior:'smooth'})">♧<b class="notification-dot"></b></button><div class="top-user">DR</div></div></header>
+{% with messages=get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-wrap">{% for cat,msg in messages %}<div class="flash {{cat}}">{{msg}} <button onclick="this.parentElement.remove()">×</button></div>{% endfor %}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}<footer>CareCloud © {{current_year}} <span>Secure health insights · Academic demonstration platform</span></footer></main>
+<script src="{{url_for('static',filename='js/app.js')}}"></script></body></html>
